@@ -31,6 +31,9 @@ pub fn solve(file: &str, part2: bool) -> i64 {
         if part2 {
           for h in (1..=(square_length-1)).rev() {
             let v = square_length - h;
+            // This condition is to prevent a compiler error
+            // called "attempt to subtract with overflow"
+            // which occurs on the initialization of `left`.
             if v <= i {
               let top = (i, j);
               let right = (i+h, j+v);
