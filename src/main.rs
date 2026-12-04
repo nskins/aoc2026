@@ -1,3 +1,6 @@
+mod daythree;
+
 fn main() {
-    println!("Hello, world!");
+    daythree::solve();
 }
+
