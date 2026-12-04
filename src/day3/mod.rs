@@ -30,18 +30,20 @@ pub fn solve(file: &str, part2: bool) -> i64 {
 
         if part2 {
           for h in (1..=(square_length-1)).rev() {
-            let v = square_length - h; // double check - could be len - h
-            let top = (i, j);
-            let right = (i+h, j+v);
-            let bottom = ((i+h)-v, j+v+h);
-            let left = (i-v, j+h);
-
-            if is_tree(&lines, top.0, top.1) &&
-               is_tree(&lines, right.0, right.1) &&
-               is_tree(&lines, bottom.0, bottom.1) &&
-               is_tree(&lines, left.0, left.1) { 
-                 total_squares += 1;
-               }
+            let v = square_length - h;
+            if v <= i {
+              let top = (i, j);
+              let right = (i+h, j+v);
+              let bottom = ((i+h)-v, j+v+h);
+              let left = (i-v, j+h);
+  
+              if is_tree(&lines, top.0, top.1) &&
+                 is_tree(&lines, right.0, right.1) &&
+                 is_tree(&lines, bottom.0, bottom.1) &&
+                 is_tree(&lines, left.0, left.1) { 
+                   total_squares += 1;
+                 }
+            }
           }
         }
         
