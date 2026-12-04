@@ -1,1 +1,1 @@
-pub mod daythree;
+pub mod day3;

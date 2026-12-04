@@ -1,11 +1,11 @@
-mod daythree;
+mod day3;
 
 use std::time::Instant;
 
 fn main() {
     let now = Instant::now();
 
-    let result = daythree::solve("src/daythree/input");
+    let result = day3::solve("src/day3/input");
 
     let elapsed = now.elapsed();
 
