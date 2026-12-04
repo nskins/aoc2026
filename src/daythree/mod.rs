@@ -1,3 +1,3 @@
-pub fn solve() {
-  println!("hi");
+pub fn solve() -> i64 {
+  11
 }
