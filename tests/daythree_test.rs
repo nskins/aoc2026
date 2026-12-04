@@ -31,3 +31,52 @@ fn test_chaos_square() {
 
   assert_eq!(actual, expected);
 }
+
+#[test]
+fn test_quilt_square() {
+  let expected = 2;
+  let actual = daythree::solve("tests/input/day3/quilt_square");
+
+  assert_eq!(actual, expected);
+}
+
+#[test]
+fn test_house_square() {
+  let expected = 2;
+  let actual = daythree::solve("tests/input/day3/house_square");
+
+  assert_eq!(actual, expected);
+}
+
+#[test]
+fn test_waves_square() {
+  let expected = 2;
+  let actual = daythree::solve("tests/input/day3/waves_square");
+
+  assert_eq!(actual, expected);
+}
+
+#[test]
+fn test_symm_square() {
+  let expected = 2;
+  let actual = daythree::solve("tests/input/day3/symm_square");
+
+  assert_eq!(actual, expected);
+}
+
+#[test]
+fn test_five_square() {
+  let expected = 5;
+  let actual = daythree::solve("tests/input/day3/five_square");
+
+  assert_eq!(actual, expected);
+}
+
+
+#[test]
+fn test_jumbo_square() {
+  let expected = 30;
+  let actual = daythree::solve("tests/input/day3/jumbo_square");
+
+  assert_eq!(actual, expected);
+}
