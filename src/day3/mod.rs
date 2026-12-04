@@ -10,10 +10,13 @@ pub fn solve(file: &str, part2: bool) -> i64 {
 
   let mut total_squares = 0;
 
-  // It doesn't speed up much but we don't need check the last row/col
-  // with i,j at the top/top-left because a square won't be possible.
+  // It doesn't speed up much but we don't need to check the last row/col
+  // with (i,j) at the top/top-left because a square won't be possible.
   for i in 0..=(height-2) {
     for j in 0..=(width-2) {
+      // If (i,j) isn't a tree, we know this (i,j) can't form any squares.
+      if !is_tree(&lines, i, j) { continue; }
+
       let mut square_length = 1;
       while square_length < width && square_length < height {
         let lower_h = if part2 { 1 } else { square_length };
@@ -24,11 +27,11 @@ pub fn solve(file: &str, part2: bool) -> i64 {
           // which occurs on the initialization of `left`.
           if v <= i {
             if is_tree(&lines, i, j) &&
-                is_tree(&lines, i+h, j+v) &&
-                is_tree(&lines, (i+h)-v, j+v+h) &&
-                is_tree(&lines, i-v, j+h) { 
-                  total_squares += 1;
-                }
+               is_tree(&lines, i+h, j+v) &&
+               is_tree(&lines, (i+h)-v, j+v+h) &&
+               is_tree(&lines, i-v, j+h) {
+                 total_squares += 1;
+               }
           }
         }
         square_length += 1;
