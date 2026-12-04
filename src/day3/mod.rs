@@ -17,7 +17,7 @@ pub fn solve(file: &str, part2: bool) -> i64 {
       let mut square_length = 1;
       while square_length < width && square_length < height {
         let lower_h = if part2 { 1 } else { square_length };
-        for h in (lower_h..=square_length).rev() {
+        for h in lower_h..=square_length {
           let v = square_length - h;
           // This condition is to prevent a compiler error
           // called "attempt to subtract with overflow"
@@ -31,7 +31,6 @@ pub fn solve(file: &str, part2: bool) -> i64 {
                 }
           }
         }
-        
         square_length += 1;
       }
     }
