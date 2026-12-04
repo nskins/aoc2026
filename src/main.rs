@@ -1,6 +1,6 @@
 mod daythree;
 
 fn main() {
-    daythree::solve();
+    daythree::solve("src/daythree/input");
 }
 
