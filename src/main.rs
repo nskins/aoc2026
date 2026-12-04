@@ -1,6 +1,7 @@
 mod daythree;
 
 fn main() {
-    daythree::solve("src/daythree/input");
+    let result = daythree::solve("src/daythree/input");
+    println!("{}", result);
 }
 
