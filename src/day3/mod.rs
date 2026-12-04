@@ -10,8 +10,10 @@ pub fn solve(file: &str, part2: bool) -> i64 {
 
   let mut total_squares = 0;
 
-  for i in 0..=(height-1) {
-    for j in 0..=(width-1) {
+  // It doesn't speed up much but we don't need check the last row/col
+  // with i,j at the top/top-left because a square won't be possible.
+  for i in 0..=(height-2) {
+    for j in 0..=(width-2) {
       let mut square_length = 1;
       while square_length < width && square_length < height {
         let lower_h = if part2 { 1 } else { square_length };
@@ -21,15 +23,10 @@ pub fn solve(file: &str, part2: bool) -> i64 {
           // called "attempt to subtract with overflow"
           // which occurs on the initialization of `left`.
           if v <= i {
-            let top = (i, j);
-            let right = (i+h, j+v);
-            let bottom = ((i+h)-v, j+v+h);
-            let left = (i-v, j+h);
-
-            if is_tree(&lines, top.0, top.1) &&
-                is_tree(&lines, right.0, right.1) &&
-                is_tree(&lines, bottom.0, bottom.1) &&
-                is_tree(&lines, left.0, left.1) { 
+            if is_tree(&lines, i, j) &&
+                is_tree(&lines, i+h, j+v) &&
+                is_tree(&lines, (i+h)-v, j+v+h) &&
+                is_tree(&lines, i-v, j+h) { 
                   total_squares += 1;
                 }
           }
