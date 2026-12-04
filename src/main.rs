@@ -5,12 +5,14 @@ use std::time::Instant;
 fn main() {
     let now = Instant::now();
 
-    let result = day3::solve("src/day3/input");
+    let part1 = day3::solve("src/day3/input", false);
 
     let elapsed = now.elapsed();
 
-    println!("{}", result);
+    println!("Part 1: {} ({:.2?})", part1, elapsed);
 
-    println!("Time: {:.2?}", elapsed);
+    let part2 = day3::solve("src/day3/input", true);
+
+    println!("Part 2: {}", part2);
 }
 
