@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-pub fn solve(file: &str, _: bool) -> i32 {
+pub fn solve_p1(file: &str) -> i32 {
   let ops: Vec<Op> = std::fs::read_to_string(file)
     .unwrap()
     .split_ascii_whitespace()
@@ -13,52 +13,74 @@ pub fn solve(file: &str, _: bool) -> i32 {
   for i in 0..=last {
     for j in 0..=last {
       for k in 0..=last {
-        let mut value = 0;
-        update(&mut value, &ops[i]);
-        update(&mut value, &ops[j]);
-        update(&mut value, &ops[k]);
-        set.insert(value);
+        let value = 0;
+        let p1 = update(value, &ops[i]);
+        let p2 = update(p1, &ops[j]);
+        let p3 = update(p2, &ops[k]);
+        set.insert(p3);
       }
     }
   }
   set.iter().sum()
 }
 
-fn update(value: &mut i32, op: &Op) {
+pub fn solve_p2(file: &str) -> i32 {
+  let ops: Vec<Op> = std::fs::read_to_string(file)
+    .unwrap()
+    .split_ascii_whitespace()
+    .map(|op| parse_operation(op))
+    .collect();
+
+  let mut set: HashSet<i32> = HashSet::new();
+  set.insert(0);
+
+  go_deep(0, &ops, &mut set);
+  set.iter().sum()
+}
+
+fn go_deep(n: i32, ops: &Vec<Op>, set: &mut HashSet<i32>) {
+  if n < 10000 && !set.contains(&n) {
+    set.insert(n);
+    for i in 0..(ops.len()-1) {
+      go_deep(update(n, &ops[i]), ops, set);
+    }
+  }
+}
+
+fn update(value: i32, op: &Op) -> i32 {
   match op {
     Op::Append(a) => {
-      *value = format!("{}{}", *value, a)
+      format!("{}{}", value, a)
         .parse()
-        .unwrap();
+        .unwrap()
     }
     Op::Multiply(a) => {
-      *value *= a
+      value * a
     }
     Op::Divide(a) => {
-      *value /= a
+      value / a
     }
     Op::Replace(a, b) => {
-      *value = (*value).to_string()
+      value.to_string()
         .replace(&a.to_string(), &b.to_string())
         .parse()
-        .unwrap();
+        .unwrap()
     }
     Op::Octal => {
-      *value = format!("{:o}", *value).parse().unwrap();
+      format!("{:o}", value).parse().unwrap()
     }
     Op::Strip => {
-      let s = (*value).to_string();
+      let s = value.to_string();
       if s.len() == 1 {
-        *value = 0
+        0
       } else {
         let stripped = &s[0..(s.len()-1)];
-        *value = stripped.parse().unwrap();
+        stripped.parse().unwrap()
       }
     }
   }
 }
 
-#[derive(Debug)]
 enum Op {
   Append(i32),
   Multiply(i32),

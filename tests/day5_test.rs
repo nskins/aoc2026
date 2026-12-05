@@ -1,12 +1,17 @@
 use aoc2026::day5;
 
-fn helper_p1(expected: i32, file: &str) {
-  let actual = day5::solve(file, false);
+#[test]
+fn test_input_p1() {
+  let expected = 4268;
+  let actual = day5::solve_p1("tests/input/day5/input");
 
   assert_eq!(actual, expected);
 }
 
 #[test]
-fn test_input_p1() {
-  helper_p1(4268, "tests/input/day5/input");
+fn test_input_p2() {
+  let expected = 35332647;
+  let actual = day5::solve_p2("tests/input/day5/input");
+
+  assert_eq!(actual, expected);
 }

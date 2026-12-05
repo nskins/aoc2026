@@ -5,20 +5,30 @@ use std::time::Instant;
 
 fn main() {
 
-    let part1 = time_to_run(false);
+    let part1 = time_to_run_p1();
 
     println!("Part 1: {} ({:.2?})", part1.0, part1.1);
 
-    let part2 = time_to_run(true);
+    let part2 = time_to_run_p2();
 
     println!("Part 2: {} ({:.2?})", part2.0, part2.1);
 }
 
 // There's probably a much more clever way to write this.
-fn time_to_run(part2: bool) -> (i32, Duration) {
+fn time_to_run_p1() -> (i32, Duration) {
     let now = Instant::now();
 
-    let result = day5::solve("src/day5/input", part2);
+    let result = day5::solve_p1("src/day5/input");
+
+    let elapsed = now.elapsed();
+
+    (result, elapsed)
+}
+
+fn time_to_run_p2() -> (i32, Duration) {
+    let now = Instant::now();
+
+    let result = day5::solve_p2("src/day5/input");
 
     let elapsed = now.elapsed();
 
