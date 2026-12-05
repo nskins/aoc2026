@@ -1,4 +1,4 @@
-mod day3;
+mod day5;
 
 use std::time::Duration;
 use std::time::Instant;
@@ -18,7 +18,7 @@ fn main() {
 fn time_to_run(part2: bool) -> (i64, Duration) {
     let now = Instant::now();
 
-    let result = day3::solve("src/day3/input", part2);
+    let result = day5::solve("src/day5/input", part2);
 
     let elapsed = now.elapsed();
 
