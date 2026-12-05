@@ -20,19 +20,22 @@ pub fn solve(file: &str, part2: bool) -> i64 {
       let mut square_length = 1;
       while square_length < width && square_length < height {
         let lower_h = if part2 { 1 } else { square_length };
-        for h in lower_h..=square_length {
-          let v = square_length - h;
-          // This condition is to prevent a compiler error
-          // called "attempt to subtract with overflow"
-          // which occurs on the initialization of `left`.
-          if v <= i {
-            if is_tree(&lines, i, j) &&
-               is_tree(&lines, i+h, j+v) &&
-               is_tree(&lines, (i+h)-v, j+v+h) &&
-               is_tree(&lines, i-v, j+h) {
-                 total_squares += 1;
-               }
-          }
+        let upper_h = if part2 { width - 1 - j } else { square_length };
+          for h in lower_h..=upper_h {
+            if square_length >= h {
+              let v = if square_length > h { square_length - h } else { 0 };
+              // This condition is to prevent a compiler error
+              // called "attempt to subtract with overflow"
+              // which occurs due to `i-v`.
+              if v <= i {
+                if is_tree(&lines, i, j) &&
+                  is_tree(&lines, i+h, j+v) &&
+                  is_tree(&lines, (i+h)-v, j+v+h) &&
+                  is_tree(&lines, i-v, j+h) {
+                    total_squares += 1;
+                  }
+              }
+            }
         }
         square_length += 1;
       }
