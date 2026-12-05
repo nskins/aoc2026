@@ -1,6 +1,6 @@
 use aoc2026::day5;
 
-fn helper_p1(expected: i64, file: &str) {
+fn helper_p1(expected: i32, file: &str) {
   let actual = day5::solve(file, false);
 
   assert_eq!(actual, expected);

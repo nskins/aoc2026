@@ -15,7 +15,7 @@ fn main() {
 }
 
 // There's probably a much more clever way to write this.
-fn time_to_run(part2: bool) -> (i64, Duration) {
+fn time_to_run(part2: bool) -> (i32, Duration) {
     let now = Instant::now();
 
     let result = day5::solve("src/day5/input", part2);
