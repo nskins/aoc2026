@@ -8,5 +8,5 @@ fn helper_p1(expected: i64, file: &str) {
 
 #[test]
 fn test_input_p1() {
-  helper_p1(4268, "tests/input/day5/part1/input");
+  helper_p1(4268, "tests/input/day5/input");
 }
