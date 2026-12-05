@@ -32,23 +32,23 @@ pub fn solve_p2(file: &str) -> i32 {
     .collect();
 
   let mut set: HashSet<i32> = HashSet::new();
-  set.insert(0);
 
   go_deep(0, &ops, &mut set);
   set.iter().sum()
 }
 
 fn go_deep(n: i32, ops: &Vec<Op>, set: &mut HashSet<i32>) {
-  if n < 10000 && !set.contains(&n) {
+  if !set.contains(&n) {
     set.insert(n);
-    for i in 0..(ops.len()-1) {
-      go_deep(update(n, &ops[i]), ops, set);
+    for i in 0..=(ops.len()-1) {
+      let new = update(n, &ops[i]);
+      go_deep(new, ops, set);
     }
   }
 }
 
 fn update(value: i32, op: &Op) -> i32 {
-  match op {
+  let new = match op {
     Op::Append(a) => {
       format!("{}{}", value, a)
         .parse()
@@ -78,7 +78,9 @@ fn update(value: i32, op: &Op) -> i32 {
         stripped.parse().unwrap()
       }
     }
-  }
+  };
+
+  if new < 10000 { new } else { value }
 }
 
 enum Op {
