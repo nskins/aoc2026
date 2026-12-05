@@ -5,6 +5,18 @@ pub fn solve(file: &str, part2: bool) -> i64 {
     .map(|op| parse_operation(op))
     .collect();
 
+  let last = ops.len() - 1;
+  for i in 0..=last {
+    for j in 0..=last {
+      for k in 0..=last {
+        let mut value = 0;
+        // take the operation at each index
+        // update value based on each operation in order
+        // add the final value to a hash set
+      }
+    }
+  }
+  // sum up the hash set
   27
 }
 
