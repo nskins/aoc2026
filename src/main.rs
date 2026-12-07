@@ -11,11 +11,11 @@ fn main() {
 
     let part2 = time_to_run_p2();
 
-    println!("Part 2: {} ({:.2?})", part2.0, part2.1);
+    println!("Part 2: {:?} ({:.2?})", part2.0, part2.1);
 }
 
 // There's probably a much more clever way to write this.
-fn time_to_run_p1() -> (i32, Duration) {
+fn time_to_run_p1() -> (u32, Duration) {
     let now = Instant::now();
 
     let result = day6::solve_p1("src/day6/input");
@@ -25,7 +25,7 @@ fn time_to_run_p1() -> (i32, Duration) {
     (result, elapsed)
 }
 
-fn time_to_run_p2() -> (i32, Duration) {
+fn time_to_run_p2() -> ((u32, u32), Duration) {
     let now = Instant::now();
 
     let result = day6::solve_p2("src/day6/input");

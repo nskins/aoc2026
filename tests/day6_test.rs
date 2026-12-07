@@ -7,3 +7,11 @@ fn test_input_p1() {
 
   assert_eq!(actual, expected);
 }
+
+#[test]
+fn test_input_p2() {
+  let expected = (12,22);
+  let actual = day6::solve_p2("tests/input/day6/input");
+
+  assert_eq!(actual, expected);
+}
