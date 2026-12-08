@@ -1,6 +1,35 @@
 use std::collections::HashMap;
 
-pub fn solve_p1(file: &str) -> (u32, u32) {
+pub fn solve_p1(file: &str) -> (i32, i32) {
+  let instructions: HashMap<String, Location> = std::fs::read_to_string(file)
+    .unwrap()
+    .lines()
+    .map(|x| parse_location(x))
+    .into_iter()
+    .collect();
+
+  go_deep(String::from("SHOVEL"), &instructions)
+}
+
+fn go_deep(node: String, instructions: &HashMap<String, Location>) -> (i32, i32) {
+  let instruction = &instructions[&node];
+  match instruction {
+    Location::At(x, y) => {
+      (*x, *y)
+    }
+    Location::From(x, y, s) => {
+      let s_location = go_deep(s.clone(), instructions);
+      (s_location.0 + x, s_location.1 + y)
+    }
+    Location::Between(m, n) => {
+      let m_location = go_deep(m.clone(), instructions);
+      let n_location = go_deep(n.clone(), instructions);
+      ((m_location.0 + n_location.0) / 2, (m_location.1 + n_location.1) / 2)
+    }
+  }
+}
+
+pub fn solve_p2(file: &str) -> (i32, i32) {
   let instructions: HashMap<String, Location> = std::fs::read_to_string(file)
     .unwrap()
     .lines()
@@ -9,10 +38,7 @@ pub fn solve_p1(file: &str) -> (u32, u32) {
     .collect();
 
   (50, 27)
-}
-
-pub fn solve_p2(file: &str) -> (u32, u32) {
-  (50, 27)
+  // go_deep(String::from("X"), &instructions)
 }
 
 enum Location {
