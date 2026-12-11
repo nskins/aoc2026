@@ -1,4 +1,4 @@
-mod day8;
+mod day9;
 
 use std::time::Duration;
 use std::time::Instant;
@@ -15,20 +15,20 @@ fn main() {
 }
 
 // There's probably a much more clever way to write this.
-fn time_to_run_p1() -> (String, Duration) {
+fn time_to_run_p1() -> (usize, Duration) {
     let now = Instant::now();
 
-    let result = day8::solve_p1("src/day8/input");
+    let result = day9::solve_p1("src/day9/input");
 
     let elapsed = now.elapsed();
 
     (result, elapsed)
 }
 
-fn time_to_run_p2() -> ((i32, i32), Duration) {
+fn time_to_run_p2() -> (i32, Duration) {
     let now = Instant::now();
 
-    let result = day8::solve_p2("src/day8/input");
+    let result = day9::solve_p2("src/day9/input");
 
     let elapsed = now.elapsed();
 
